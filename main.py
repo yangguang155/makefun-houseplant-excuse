@@ -15,7 +15,8 @@ from pathlib import Path
 # note: wording verified character-for-character against the final
 # draft record before this submission; nothing was rephrased.
 # The coat stand, the selfies and the sourdough era are the record;
-# the teaspoon at dawn is the insult that ended it.
+# the teaspoon at dawn is the insult that ended it. Four hundred
+# selfies is not a backdrop job, it is a second career.
 EXCUSE = (
     "I endured being a coat stand every December, a backdrop for 400 "
     "selfies, and your lockdown sourdough era, but I drew the line at "
@@ -26,11 +27,13 @@ EXCUSE = (
 
 def main() -> None:
     # MAKEFUN_OUTPUT_DIR lets the sandbox point at its output folder;
-    # locally it falls back to /output.
+    # locally it falls back to /output. The folder is created if
+    # missing so a bare checkout still runs.
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
 
 
 if __name__ == "__main__":
+    # One sentence out, no trailing newline, nothing else printed.
     main()
