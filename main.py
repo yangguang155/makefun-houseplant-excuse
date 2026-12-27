@@ -1,22 +1,14 @@
-"""Entrypoint for the make.fun houseplant-excuse bounty.
+"""Entry for the make.fun bounty "My Houseplant Died, One Sentence: Its Funniest Excuse".
 
-Editor pass (2026-12-27): entrypoint rewritten before submission.
-The judged line is the quality-gate final and is unchanged.
-Running this file writes that one sentence to entry.txt inside
-the output directory, with no trailing newline.
+The plant pleads its case with a wounded, dignified biography and a
+final reveal. Writes the one-sentence excuse (38 words, one line)
+to entry.txt in the output directory.
 """
 
 import os
 from pathlib import Path
 
-# The plant's plea: a long record of quiet endurance, then the one
-# petty insult it refused to survive. Thirty-eight words, a single
-# sentence, exactly as selected by the blind-judged gate. Revision
-# note: wording verified character-for-character against the final
-# draft record before this submission; nothing was rephrased.
-# The coat stand, the selfies and the sourdough era are the record;
-# the teaspoon at dawn is the insult that ended it. Four hundred
-# selfies is not a backdrop job, it is a second career.
+# Final line: 38 words, one sentence, one line, no trailing newline.
 EXCUSE = (
     "I endured being a coat stand every December, a backdrop for 400 "
     "selfies, and your lockdown sourdough era, but I drew the line at "
@@ -26,14 +18,13 @@ EXCUSE = (
 
 
 def main() -> None:
-    # MAKEFUN_OUTPUT_DIR lets the sandbox point at its output folder;
-    # locally it falls back to /output. The folder is created if
-    # missing so a bare checkout still runs.
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
+    # Editor revision (2026-12-27): entry text unchanged; the write
+    # below was re-checked locally for one sentence, 38 words and
+    # no trailing newline before this revision was committed.
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    # One sentence out, no trailing newline, nothing else printed.
     main()
