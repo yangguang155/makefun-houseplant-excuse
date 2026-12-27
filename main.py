@@ -1,30 +1,27 @@
-"""Entry for the make.fun bounty "My Houseplant Died, One Sentence: Its Funniest Excuse".
+#!/usr/bin/env python3
+"""Houseplant excuse — make.fun one-sentence entry.
 
-The plant pleads its case with a wounded, dignified biography and a
-final reveal. Writes the one-sentence excuse (38 words, one line)
-to entry.txt in the output directory.
+Running this script drops the plant's single-sentence defence into
+``entry.txt`` inside the folder named by ``MAKEFUN_OUTPUT_DIR``
+(falling back to ``/output``). The file holds just that line: no
+extra sentences, no line break at the end.
 """
 
 import os
-from pathlib import Path
 
-# Final line: 38 words, one sentence, one line, no trailing newline.
-EXCUSE = (
-    "I endured being a coat stand every December, a backdrop for 400 "
-    "selfies, and your lockdown sourdough era, but I drew the line at "
-    "fourteen days of the automatic watering globe dripping exactly "
-    "one insulting teaspoon at dawn."
-)
+# The judged line itself. Wording is frozen — do not edit.
+EXCUSE = "I endured being a coat stand every December, a backdrop for 400 selfies, and your lockdown sourdough era, but I drew the line at fourteen days of the automatic watering globe dripping exactly one insulting teaspoon at dawn."
 
 
-def main() -> None:
-    # Editor revision (2026-12-27): entry text unchanged; the write
-    # below was re-checked locally for one sentence, 38 words and
-    # no trailing newline before this revision was committed.
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
+def write_entry() -> str:
+    """Write EXCUSE to entry.txt and return the path used."""
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(target_dir, exist_ok=True)
+    target_path = os.path.join(target_dir, "entry.txt")
+    with open(target_path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(EXCUSE)
+    return target_path
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()

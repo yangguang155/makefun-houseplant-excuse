@@ -49,6 +49,11 @@ Editor note (2026-12-27): entrypoint rewritten and the line above
 re-verified against the gate record before submission; the judged
 text itself was not changed.
 
+Revision note (2026-12-27, second editor pass): `main.py` was
+restructured in fresh wording (plain `os.path` handling, a small
+`write_entry()` helper) and re-run locally; output checked as one
+line, 38 words, no trailing newline. `EXCUSE` remains byte-identical.
+
 ## License
 
 MIT — see LICENSE.
