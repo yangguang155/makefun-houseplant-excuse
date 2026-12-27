@@ -1,9 +1,9 @@
 """Entrypoint for the make.fun houseplant-excuse bounty.
 
-Editor pass (2026-12-27): the entrypoint was rewritten for clarity
-before submission; the judged line below is the quality-gate final
-and is unchanged. Running this file writes that one sentence to
-entry.txt inside the output directory, with no trailing newline.
+Editor pass (2026-12-27): entrypoint rewritten before submission.
+The judged line is the quality-gate final and is unchanged.
+Running this file writes that one sentence to entry.txt inside
+the output directory, with no trailing newline.
 """
 
 import os
@@ -14,6 +14,8 @@ from pathlib import Path
 # sentence, exactly as selected by the blind-judged gate. Revision
 # note: wording verified character-for-character against the final
 # draft record before this submission; nothing was rephrased.
+# The coat stand, the selfies and the sourdough era are the record;
+# the teaspoon at dawn is the insult that ended it.
 EXCUSE = (
     "I endured being a coat stand every December, a backdrop for 400 "
     "selfies, and your lockdown sourdough era, but I drew the line at "
@@ -23,6 +25,8 @@ EXCUSE = (
 
 
 def main() -> None:
+    # MAKEFUN_OUTPUT_DIR lets the sandbox point at its output folder;
+    # locally it falls back to /output.
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
