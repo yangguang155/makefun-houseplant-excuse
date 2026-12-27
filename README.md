@@ -45,6 +45,10 @@ standard library only.
   SESSION.md. The entry text itself was not changed during
   submission preparation.
 
+Editor note (2026-12-27): entrypoint rewritten and the line above
+re-verified against the gate record before submission; the judged
+text itself was not changed.
+
 ## License
 
 MIT — see LICENSE.
