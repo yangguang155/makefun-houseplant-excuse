@@ -1,27 +1,65 @@
 #!/usr/bin/env python3
-"""Houseplant excuse — make.fun one-sentence entry.
+"""Emit the Houseplant entry for make.fun.
 
-Running this script drops the plant's single-sentence defence into
-``entry.txt`` inside the folder named by ``MAKEFUN_OUTPUT_DIR``
-(falling back to ``/output``). The file holds just that line: no
-extra sentences, no line break at the end.
+Contract
+--------
+* Destination: ``entry.txt`` under ``$MAKEFUN_OUTPUT_DIR`` when that
+  variable is set (and non-empty), otherwise under ``/output``.
+* Payload: the single judged sentence in ``EXCUSE`` and nothing else —
+  one line, UTF-8, no trailing newline, no decoration.
+* Side effects: the destination directory is created if missing; an
+  existing ``entry.txt`` is overwritten in place.
+
+The prose is the entry; everything around it is just plumbing, kept
+deliberately boring so the sentence is the only thing being judged.
 """
 
-import os
+from __future__ import annotations
 
-# The judged line itself. Wording is frozen — do not edit.
+import os
+import sys
+from pathlib import Path
+
+# --- The entry -------------------------------------------------------------
+# Frozen wording: second editor pass touched structure and commentary
+# only. Any change here changes the submission, so leave it verbatim.
 EXCUSE = "I endured being a coat stand every December, a backdrop for 400 selfies, and your lockdown sourdough era, but I drew the line at fourteen days of the automatic watering globe dripping exactly one insulting teaspoon at dawn."
 
+# --- Plumbing --------------------------------------------------------------
+OUTPUT_ENV_VAR = "MAKEFUN_OUTPUT_DIR"
+DEFAULT_OUTPUT_DIR = Path("/output")
+ENTRY_FILENAME = "entry.txt"
 
-def write_entry() -> str:
-    """Write EXCUSE to entry.txt and return the path used."""
-    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(target_dir, exist_ok=True)
-    target_path = os.path.join(target_dir, "entry.txt")
-    with open(target_path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(EXCUSE)
-    return target_path
+
+def resolve_output_dir(env: dict[str, str] | None = None) -> Path:
+    """Return where ``entry.txt`` belongs.
+
+    A set, non-empty ``MAKEFUN_OUTPUT_DIR`` wins; anything else (unset
+    or blank) falls back to the platform default, ``/output``.
+    """
+    environ = os.environ if env is None else env
+    configured = environ.get(OUTPUT_ENV_VAR, "").strip()
+    return Path(configured) if configured else DEFAULT_OUTPUT_DIR
+
+
+def emit_entry(output_dir: Path) -> Path:
+    """Write ``EXCUSE`` into ``output_dir/entry.txt``; return its path.
+
+    ``newline=""`` disables newline translation so the bytes on disk
+    are exactly the sentence — crucially, with no terminator appended.
+    """
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / ENTRY_FILENAME
+    with entry_path.open("w", encoding="utf-8", newline="") as stream:
+        stream.write(EXCUSE)
+    return entry_path
+
+
+def main() -> int:
+    """Resolve the destination, emit the entry, report success."""
+    emit_entry(resolve_output_dir())
+    return 0
 
 
 if __name__ == "__main__":
-    write_entry()
+    sys.exit(main())
